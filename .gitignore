@@ -1,0 +1,24 @@
+# Dependencies & build artifacts
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+*.tsbuildinfo
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python / backend local files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
