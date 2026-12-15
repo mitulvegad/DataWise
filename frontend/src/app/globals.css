@@ -108,3 +108,20 @@ body {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+@layer utilities {
+  /* Subtle luminescence on Dark Royal Blue (#02066F) text accents */
+  .text-primary,
+  .text-primary-hover {
+    text-shadow:
+      0 0 10px rgba(2, 6, 111, 0.2),
+      0 0 22px rgba(65, 105, 225, 0.14);
+  }
+
+  h1 .text-primary,
+  h2 .text-primary {
+    text-shadow:
+      0 0 16px rgba(2, 6, 111, 0.26),
+      0 0 34px rgba(65, 105, 225, 0.18);
+  }
+}
