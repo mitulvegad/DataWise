@@ -225,7 +225,7 @@ export function ScrollShowcase() {
     <section
       id="platform-showcase"
       aria-labelledby="showcase-heading"
-      className="border-y border-border/70 bg-surface-secondary/50 py-14 sm:py-16 lg:pb-12 lg:pt-16"
+      className="border-y border-border/70 bg-surface-secondary/30 py-14 sm:py-16 lg:pb-12 lg:pt-16"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
         <SectionHeading
@@ -248,27 +248,41 @@ export function ScrollShowcase() {
             )}
           >
             <div className="relative mx-auto flex w-full flex-col items-center gap-6 lg:block lg:h-[540px] lg:max-w-[1160px]">
-              {/* Desktop Royal-Blue SVG Connectors */}
+              {/* Desktop Dark Royal Blue SVG Connectors with subtle glow & flow */}
               <svg
                 viewBox="0 0 1000 540"
                 preserveAspectRatio="none"
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+                className="royal-line-glow pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
               >
                 {CONNECTOR_LINES.map((coords, idx) => (
-                  <line
-                    key={SHOWCASE_MODULES[idx].id}
-                    ref={(el) => {
-                      lineRefs.current[idx] = el;
-                    }}
-                    x1={coords.x1}
-                    y1={coords.y1}
-                    x2={coords.x2}
-                    y2={coords.y2}
-                    stroke="#02066F"
-                    strokeWidth="2.25"
-                    strokeLinecap="round"
-                  />
+                  <g key={SHOWCASE_MODULES[idx].id}>
+                    <line
+                      ref={(el) => {
+                        lineRefs.current[idx] = el;
+                      }}
+                      x1={coords.x1}
+                      y1={coords.y1}
+                      x2={coords.x2}
+                      y2={coords.y2}
+                      stroke="#02066F"
+                      strokeWidth="2.25"
+                      strokeLinecap="round"
+                    />
+                    {stageProgress > 45 ? (
+                      <line
+                        x1={coords.x1}
+                        y1={coords.y1}
+                        x2={coords.x2}
+                        y2={coords.y2}
+                        stroke="#4169E1"
+                        strokeOpacity="0.45"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        className="royal-flow-overlay"
+                      />
+                    ) : null}
+                  </g>
                 ))}
               </svg>
 

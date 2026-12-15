@@ -34,7 +34,29 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative overflow-hidden pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+      {/* Subtle orbital ring & glowing Dark Royal Blue accent nodes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-[520px] max-w-[1160px]"
+      >
+        <svg viewBox="0 0 1160 520" fill="none" className="h-full w-full opacity-60">
+          <circle
+            cx="580"
+            cy="240"
+            r="260"
+            stroke="#02066F"
+            strokeOpacity="0.1"
+            strokeWidth="1"
+            strokeDasharray="4 6"
+          />
+          <circle cx="580" cy="240" r="360" stroke="#02066F" strokeOpacity="0.06" strokeWidth="1" />
+        </svg>
+        <span className="royal-node-glow absolute left-[18%] top-[28%] hidden h-2 w-2 rounded-full bg-primary/70 sm:block" />
+        <span className="royal-node-glow absolute right-[16%] top-[18%] hidden h-2.5 w-2.5 rounded-full bg-primary/75 sm:block" />
+        <span className="royal-node-glow absolute right-[21%] top-[62%] hidden h-1.5 w-1.5 rounded-full bg-primary/65 sm:block" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
         {/* Centered Editorial Copy */}
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
           <Badge variant="primary" className="mb-5 px-3 py-1">
@@ -46,7 +68,25 @@ export function Hero() {
             className="text-[clamp(2.65rem,6vw,4.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-foreground-strong"
           >
             One platform.{' '}
-            <span className="font-serif font-normal italic text-primary">Every insight.</span>
+            <span className="relative inline-block font-serif font-normal italic text-primary">
+              <span>Every insight.</span>
+              <svg
+                viewBox="0 0 360 18"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="royal-line-glow pointer-events-none absolute -bottom-2 left-0 h-3.5 w-full overflow-visible"
+              >
+                <path
+                  d="M4 11 C 95 4, 245 4, 356 10"
+                  stroke="#02066F"
+                  strokeOpacity="0.65"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  className="hero-underline-path"
+                />
+              </svg>
+            </span>
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">

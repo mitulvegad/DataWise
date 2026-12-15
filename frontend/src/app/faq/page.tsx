@@ -40,7 +40,7 @@ export default function FaqPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <Navbar />
-      <main id="main-content" className="min-h-screen bg-background py-14 sm:py-20">
+      <main id="main-content" className="min-h-screen py-14 sm:py-20">
         <div className="mx-auto max-w-[1040px] px-4 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <Badge variant="primary">Help &amp; Pre-Use Guide</Badge>

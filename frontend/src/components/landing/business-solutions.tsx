@@ -7,7 +7,7 @@ export function BusinessSolutions() {
     <section
       id="solutions"
       aria-labelledby="solutions-heading"
-      className="border-y border-border/70 bg-surface-secondary/45 py-20 sm:py-24"
+      className="border-y border-border/70 bg-surface-secondary/30 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
         <SectionHeading

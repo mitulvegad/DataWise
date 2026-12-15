@@ -114,7 +114,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="border-y border-border/70 bg-surface-secondary/45 py-14 sm:py-16 lg:pb-12 lg:pt-16"
+      className="border-y border-border/70 bg-surface-secondary/30 py-14 sm:py-16 lg:pb-12 lg:pt-16"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
         <SectionHeading
@@ -145,12 +145,15 @@ export function HowItWorks() {
             </div>
 
             <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {/* Connecting desktop horizontal base rail + animated royal-blue fill */}
+              {/* Connecting desktop horizontal base rail + glowing Dark Royal Blue fill */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-[12%] right-[12%] top-11 hidden h-0.5 overflow-hidden rounded-full bg-border lg:block"
               >
-                <div ref={railFillRef} className="h-full w-full bg-primary" />
+                <div
+                  ref={railFillRef}
+                  className="h-full w-full bg-primary shadow-[0_0_12px_rgba(2,6,111,0.5)]"
+                />
               </div>
 
               {WORKFLOW_STEPS.map((step, index) => {

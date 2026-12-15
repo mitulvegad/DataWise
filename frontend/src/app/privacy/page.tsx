@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-background px-4 py-12 sm:px-8">
+    <main id="main-content" className="min-h-screen px-4 py-12 sm:px-8">
       <div className="mx-auto max-w-3xl">
         <div className="flex items-center justify-between gap-4">
           <DataWiseLogo />
