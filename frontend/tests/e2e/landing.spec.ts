@@ -34,6 +34,36 @@ test.describe('DataWise Landing Page Verification', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('One platform.');
     await expect(page.getByRole('link', { name: 'Explore live demo' }).first()).toBeVisible();
 
+    // Fixed background grid & grid-line dots stay locked on scroll
+    const gridBeforeScroll = await page.evaluate(() => {
+      const bg = document.querySelector('[data-testid="fixed-grid-bg"]');
+      const dot = document.querySelector('[data-testid="grid-dot-h1"]');
+      if (!bg || !dot) return null;
+      return {
+        position: getComputedStyle(bg).position,
+        bgTop: bg.getBoundingClientRect().top,
+        dotTop: dot.getBoundingClientRect().top,
+      };
+    });
+    expect(gridBeforeScroll).not.toBeNull();
+    expect(gridBeforeScroll!.position).toBe('fixed');
+    expect(gridBeforeScroll!.bgTop).toBe(0);
+
+    await page.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' }));
+    await page.waitForTimeout(150);
+    const gridAfterScroll = await page.evaluate(() => {
+      const bg = document.querySelector('[data-testid="fixed-grid-bg"]');
+      const dot = document.querySelector('[data-testid="grid-dot-h1"]');
+      if (!bg || !dot) return null;
+      return {
+        bgTop: bg.getBoundingClientRect().top,
+        dotTop: dot.getBoundingClientRect().top,
+      };
+    });
+    expect(gridAfterScroll!.bgTop).toBe(0);
+    expect(Math.abs(gridAfterScroll!.dotTop - gridBeforeScroll!.dotTop)).toBeLessThan(2);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+
     // Navbar dropdown + Escape key behavior + direct FAQ link
     const productDropdownBtn = page.getByRole('button', { name: 'Product' });
     await productDropdownBtn.click();

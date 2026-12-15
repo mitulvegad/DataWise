@@ -74,23 +74,6 @@ html {
 
 body {
   background-color: var(--background);
-  background-image:
-    radial-gradient(
-      ellipse 70% 45% at 50% 14%,
-      rgba(2, 6, 111, 0.08) 0%,
-      rgba(65, 105, 225, 0.04) 45%,
-      transparent 75%
-    ),
-    linear-gradient(to right, rgba(2, 6, 111, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(2, 6, 111, 0.055) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    44px 44px,
-    44px 44px;
-  background-position:
-    0 0,
-    top center,
-    top center;
   color: var(--foreground);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
@@ -146,11 +129,54 @@ body {
     filter: drop-shadow(0 0 6px rgba(2, 6, 111, 0.36)) drop-shadow(0 0 14px rgba(65, 105, 225, 0.2));
   }
 
-  .royal-node-glow {
+  .fixed-royal-grid {
+    background-image:
+      radial-gradient(
+        ellipse 72% 48% at 50% 24%,
+        rgba(2, 6, 111, 0.075) 0%,
+        rgba(65, 105, 225, 0.035) 45%,
+        transparent 75%
+      ),
+      linear-gradient(to right, rgba(2, 6, 111, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(2, 6, 111, 0.06) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      44px 44px,
+      44px 44px;
+    background-position:
+      0 0,
+      0 0,
+      0 0;
+  }
+
+  .grid-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    margin-left: -2.5px;
+    margin-top: -2.5px;
+    border-radius: 9999px;
+    background-color: #02066f;
     box-shadow:
-      0 0 10px rgba(2, 6, 111, 0.45),
-      0 0 22px rgba(65, 105, 225, 0.28);
-    animation: royalNodePulse 4.5s ease-in-out infinite;
+      0 0 8px rgba(2, 6, 111, 0.65),
+      0 0 18px rgba(65, 105, 225, 0.45);
+    will-change: transform, opacity;
+  }
+
+  .grid-dot-h-ltr {
+    animation: gridDotHorizontalLtr 16s linear infinite;
+  }
+
+  .grid-dot-h-rtl {
+    animation: gridDotHorizontalRtl 20s linear -7s infinite;
+  }
+
+  .grid-dot-v-ttb {
+    animation: gridDotVerticalTtb 18s linear -4s infinite;
+  }
+
+  .grid-dot-v-btt {
+    animation: gridDotVerticalBtt 22s linear -11s infinite;
   }
 
   .hero-underline-path {
@@ -171,15 +197,71 @@ body {
   }
 }
 
-@keyframes royalNodePulse {
-  0%,
-  100% {
-    opacity: 0.72;
-    transform: scale(1);
+@keyframes gridDotHorizontalLtr {
+  0% {
+    transform: translate3d(-12px, 0, 0);
+    opacity: 0;
   }
-  50% {
-    opacity: 1;
-    transform: scale(1.22);
+  8% {
+    opacity: 0.9;
+  }
+  92% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 12px), 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes gridDotHorizontalRtl {
+  0% {
+    transform: translate3d(calc(100vw + 12px), 0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-12px, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes gridDotVerticalTtb {
+  0% {
+    transform: translate3d(0, -12px, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, calc(100vh + 12px), 0);
+    opacity: 0;
+  }
+}
+
+@keyframes gridDotVerticalBtt {
+  0% {
+    transform: translate3d(0, calc(100vh + 12px), 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, -12px, 0);
+    opacity: 0;
   }
 }
 
@@ -190,8 +272,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .royal-node-glow {
+  .grid-dot {
     animation: none;
+    display: none;
   }
   .hero-underline-path {
     animation: none;

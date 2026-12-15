@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { SITE_CONFIG } from '@/config/site';
+import { GridBackground } from '@/components/ui/grid-background';
 import './globals.css';
 
 const geistSans = localFont({
@@ -91,7 +92,8 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        {children}
+        <GridBackground />
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );
