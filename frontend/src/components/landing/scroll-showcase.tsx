@@ -22,30 +22,30 @@ const MODULE_ICONS = [FileSpreadsheet, FileCheck2, BarChart3, Sparkles, Trending
 // Explicit pixel top positions avoid Tailwind translate classes conflicting with GSAP transforms
 const DESKTOP_CARD_CLASSES = [
   'lg:left-0 lg:top-0',
-  'lg:left-0 lg:top-[196px]',
-  'lg:left-0 lg:top-[392px]',
+  'lg:left-0 lg:top-[190px]',
+  'lg:left-0 lg:top-[380px]',
   'lg:right-0 lg:top-0',
-  'lg:right-0 lg:top-[196px]',
-  'lg:right-0 lg:top-[392px]',
+  'lg:right-0 lg:top-[190px]',
+  'lg:right-0 lg:top-[380px]',
 ];
 
 // Starting offsets so cards originate clustered at the center hub and explode outward
 const INITIAL_OFFSETS = [
-  { x: 320, y: 165 },
-  { x: 320, y: 0 },
-  { x: 320, y: -165 },
-  { x: -320, y: 165 },
-  { x: -320, y: 0 },
-  { x: -320, y: -165 },
+  { x: 310, y: 160 },
+  { x: 310, y: 0 },
+  { x: 310, y: -160 },
+  { x: -310, y: 160 },
+  { x: -310, y: 0 },
+  { x: -310, y: -160 },
 ];
 
 const CONNECTOR_LINES = [
-  { x1: 500, y1: 262, x2: 295, y2: 82 },
-  { x1: 500, y1: 280, x2: 295, y2: 280 },
-  { x1: 500, y1: 298, x2: 295, y2: 478 },
-  { x1: 500, y1: 262, x2: 705, y2: 82 },
-  { x1: 500, y1: 280, x2: 705, y2: 280 },
-  { x1: 500, y1: 298, x2: 705, y2: 478 },
+  { x1: 500, y1: 252, x2: 295, y2: 76 },
+  { x1: 500, y1: 270, x2: 295, y2: 270 },
+  { x1: 500, y1: 288, x2: 295, y2: 464 },
+  { x1: 500, y1: 252, x2: 705, y2: 76 },
+  { x1: 500, y1: 270, x2: 705, y2: 270 },
+  { x1: 500, y1: 288, x2: 705, y2: 464 },
 ];
 
 export function ScrollShowcase() {
@@ -62,13 +62,13 @@ export function ScrollShowcase() {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
 
+    // Desktop (>= 1024px): sticky middle-center hub explodes into 6 connected modules
     mm.add('(min-width: 1024px)', () => {
       const cards = cardRefs.current.filter((el): el is HTMLDivElement => el !== null);
       const lines = lineRefs.current.filter((el): el is SVGLineElement => el !== null);
 
       if (!trackRef.current || !hubRef.current || cards.length !== 6) return;
 
-      // Start with the center card prominent in the middle of the screen and modules tucked behind it
       gsap.set(hubRef.current, { scale: 1.08 });
       cards.forEach((card, index) => {
         const offset = INITIAL_OFFSETS[index];
@@ -85,23 +85,24 @@ export function ScrollShowcase() {
         gsap.set(line, {
           strokeDasharray: length,
           strokeDashoffset: length,
-          opacity: 0.3,
+          opacity: 0.35,
         });
       });
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: trackRef.current,
-          start: 'top 74px',
-          end: 'bottom bottom',
-          scrub: 0.75,
+          start: 'top 55%',
+          end: 'bottom 92%',
+          scrub: 0.55,
+          invalidateOnRefresh: true,
           onUpdate: (self) => {
             setStageProgress(Math.round(self.progress * 100));
           },
         },
       });
 
-      // 0–35%: Center card smoothly settles from prominent scale down to hub size
+      // Center hub smoothly settles in the middle of the screen
       tl.to(
         hubRef.current,
         {
@@ -109,10 +110,10 @@ export function ScrollShowcase() {
           duration: 0.35,
           ease: 'power2.inOut',
         },
-        0.04,
+        0.02,
       );
 
-      // 10–78%: Six modules explode radially outward from the center card into their slots
+      // Six modules explode radially outward from behind the center card
       tl.to(
         [cards[0], cards[3]],
         {
@@ -123,7 +124,7 @@ export function ScrollShowcase() {
           duration: 0.38,
           ease: 'power3.out',
         },
-        0.1,
+        0.08,
       );
 
       tl.to(
@@ -136,7 +137,7 @@ export function ScrollShowcase() {
           duration: 0.38,
           ease: 'power3.out',
         },
-        0.26,
+        0.24,
       );
 
       tl.to(
@@ -149,24 +150,73 @@ export function ScrollShowcase() {
           duration: 0.38,
           ease: 'power3.out',
         },
-        0.42,
+        0.4,
       );
 
-      // 38–96%: Royal-blue connector lines draw outward from the center hub as modules expand
+      // Royal-blue SVG connector lines extend outward from the center hub
       tl.to(
         lines,
         {
           strokeDashoffset: 0,
           opacity: 0.95,
-          duration: 0.54,
+          duration: 0.52,
           stagger: 0.04,
           ease: 'power2.inOut',
         },
-        0.38,
+        0.34,
       );
     });
 
+    // Tablet & mobile (< 1024px): smooth progressive scroll-reveal per card
+    mm.add('(max-width: 1023px)', () => {
+      const cards = cardRefs.current.filter((el): el is HTMLDivElement => el !== null);
+      if (hubRef.current) {
+        gsap.fromTo(
+          hubRef.current,
+          { opacity: 0.4, scale: 0.96, y: 18 },
+          {
+            opacity: 1,
+            scale: 1,
+            y: 0,
+            duration: 0.45,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: hubRef.current,
+              start: 'top 88%',
+              toggleActions: 'play none none reverse',
+            },
+          },
+        );
+      }
+      cards.forEach((card) => {
+        gsap.fromTo(
+          card,
+          { opacity: 0, y: 24, scale: 0.97 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.45,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 90%',
+              toggleActions: 'play none none reverse',
+            },
+          },
+        );
+      });
+    });
+
+    let cancelled = false;
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      });
+    }
+
     return () => {
+      cancelled = true;
       mm.revert();
     };
   }, [prefersReducedMotion]);
@@ -175,7 +225,7 @@ export function ScrollShowcase() {
     <section
       id="platform-showcase"
       aria-labelledby="showcase-heading"
-      className="border-y border-border/70 bg-surface-secondary/50 py-16 sm:py-20 lg:pb-12 lg:pt-20"
+      className="border-y border-border/70 bg-surface-secondary/50 py-14 sm:py-16 lg:pb-12 lg:pt-16"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
         <SectionHeading
@@ -185,10 +235,11 @@ export function ScrollShowcase() {
           description="As your spreadsheet moves from raw upload to executive report, every module shares validated column definitions and consistent KPI math."
         />
 
-        {/* Scroll Track: 225vh on desktop so sticky stage performs at middle-center of viewport */}
+        {/* Scroll Track: sticky stage performs in the middle-center of the viewport */}
         <div
           ref={trackRef}
-          className={cn('mt-10 lg:mt-6', !prefersReducedMotion && 'lg:relative lg:h-[225vh]')}
+          data-testid="showcase-track"
+          className={cn('mt-10 lg:mt-6', !prefersReducedMotion && 'lg:relative lg:h-[185vh]')}
         >
           <div
             className={cn(
@@ -196,10 +247,10 @@ export function ScrollShowcase() {
                 'lg:sticky lg:top-[74px] lg:flex lg:h-[calc(100vh-74px)] lg:items-center lg:justify-center',
             )}
           >
-            <div className="relative mx-auto flex w-full flex-col items-center gap-6 lg:block lg:h-[560px] lg:max-w-[1160px]">
+            <div className="relative mx-auto flex w-full flex-col items-center gap-6 lg:block lg:h-[540px] lg:max-w-[1160px]">
               {/* Desktop Royal-Blue SVG Connectors */}
               <svg
-                viewBox="0 0 1000 560"
+                viewBox="0 0 1000 540"
                 preserveAspectRatio="none"
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
@@ -221,7 +272,7 @@ export function ScrollShowcase() {
                 ))}
               </svg>
 
-              {/* Central Unified Dashboard Hub (Always centered in viewport) */}
+              {/* Central Unified Dashboard Hub */}
               <div className="relative z-20 w-full max-w-md lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:max-w-none lg:items-center lg:justify-center">
                 <div
                   ref={hubRef}

@@ -82,15 +82,16 @@ test.describe('DataWise Landing Page Verification', () => {
 
     // Verify scroll showcase stays locked in middle-center of viewport with zero card overlap
     await page.evaluate(() => {
-      const section = document.querySelector('#platform-showcase');
-      if (!section) return;
-      const track = section.querySelector('[class*="225vh"]');
+      const track = document.querySelector('[data-testid="showcase-track"]');
       if (!track) return;
       const trackTop = track.getBoundingClientRect().top + window.scrollY;
-      // Scroll to ~80% through the sticky track so all 6 modules & connectors are expanded
-      window.scrollTo({ top: trackTop + 820, behavior: 'instant' });
+      // Scroll to ~85% through the sticky track so all 6 modules & connectors are expanded
+      window.scrollTo({
+        top: trackTop - 74 + (track.getBoundingClientRect().height - window.innerHeight + 74) * 0.85,
+        behavior: 'instant',
+      });
     });
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(800);
     await expect(page.getByText('Smart Data Upload and Column Mapping')).toBeVisible();
 
     const layoutCheck = await page.evaluate(() => {
@@ -127,14 +128,12 @@ test.describe('DataWise Landing Page Verification', () => {
 
     // Verify How It Works progressive step reveal on scroll (Step 1 first, then 2, 3, 4)
     await page.evaluate(() => {
-      const section = document.querySelector('#how-it-works');
-      if (!section) return;
-      const track = section.querySelector('[class*="185vh"]');
+      const track = document.querySelector('[data-testid="how-it-works-track"]');
       if (!track) return;
       const trackTop = track.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: trackTop - 74, behavior: 'instant' });
+      window.scrollTo({ top: trackTop - window.innerHeight * 0.72, behavior: 'instant' });
     });
-    await page.waitForTimeout(850);
+    await page.waitForTimeout(750);
     const startStepOpacities = await page.evaluate(() => ({
       s1: Number(getComputedStyle(document.querySelector('[data-testid="workflow-step-1"]')!).opacity),
       s4: Number(getComputedStyle(document.querySelector('[data-testid="workflow-step-4"]')!).opacity),
@@ -143,9 +142,7 @@ test.describe('DataWise Landing Page Verification', () => {
     expect(startStepOpacities.s4).toBeLessThan(0.2);
 
     await page.evaluate(() => {
-      const section = document.querySelector('#how-it-works');
-      if (!section) return;
-      const track = section.querySelector('[class*="185vh"]');
+      const track = document.querySelector('[data-testid="how-it-works-track"]');
       if (!track) return;
       const trackTop = track.getBoundingClientRect().top + window.scrollY;
       const trackHeight = track.getBoundingClientRect().height;
@@ -154,7 +151,7 @@ test.describe('DataWise Landing Page Verification', () => {
         behavior: 'instant',
       });
     });
-    await page.waitForTimeout(850);
+    await page.waitForTimeout(750);
     const endStepOpacities = await page.evaluate(() => ({
       s1: Number(getComputedStyle(document.querySelector('[data-testid="workflow-step-1"]')!).opacity),
       s2: Number(getComputedStyle(document.querySelector('[data-testid="workflow-step-2"]')!).opacity),

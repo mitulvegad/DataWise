@@ -29,11 +29,11 @@ export function HowItWorks() {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
 
+    // Desktop (>= 1024px): sticky middle-center progressive reveal Step 1 -> 2 -> 3 -> 4
     mm.add('(min-width: 1024px)', () => {
       const steps = stepRefs.current.filter((el): el is HTMLDivElement => el !== null);
       if (!trackRef.current || steps.length !== 4) return;
 
-      // Step 01 is immediately present when entering; Steps 02–04 appear progressively on scroll
       gsap.set(steps[0], { opacity: 1, y: 0, scale: 1 });
       steps.slice(1).forEach((step) => {
         gsap.set(step, { opacity: 0, y: 28, scale: 0.96 });
@@ -46,9 +46,10 @@ export function HowItWorks() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: trackRef.current,
-          start: 'top 74px',
-          end: 'bottom bottom',
-          scrub: 0.7,
+          start: 'top 62%',
+          end: 'bottom 92%',
+          scrub: 0.55,
+          invalidateOnRefresh: true,
           onUpdate: (self) => {
             const count = Math.min(4, Math.max(1, Math.floor(self.progress * 3.99) + 1));
             setActiveStepCount(count);
@@ -56,26 +57,55 @@ export function HowItWorks() {
         },
       });
 
-      // Step 01 -> Step 02
       if (railFillRef.current) {
-        tl.to(railFillRef.current, { scaleX: 0.34, duration: 0.25, ease: 'none' }, 0.08);
+        tl.to(railFillRef.current, { scaleX: 0.34, duration: 0.25, ease: 'none' }, 0.06);
       }
-      tl.to(steps[1], { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power2.out' }, 0.16);
+      tl.to(steps[1], { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power2.out' }, 0.12);
 
-      // Step 02 -> Step 03
       if (railFillRef.current) {
-        tl.to(railFillRef.current, { scaleX: 0.67, duration: 0.25, ease: 'none' }, 0.4);
+        tl.to(railFillRef.current, { scaleX: 0.67, duration: 0.25, ease: 'none' }, 0.36);
       }
-      tl.to(steps[2], { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power2.out' }, 0.48);
+      tl.to(steps[2], { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power2.out' }, 0.42);
 
-      // Step 03 -> Step 04
       if (railFillRef.current) {
-        tl.to(railFillRef.current, { scaleX: 1, duration: 0.25, ease: 'none' }, 0.72);
+        tl.to(railFillRef.current, { scaleX: 1, duration: 0.25, ease: 'none' }, 0.66);
       }
-      tl.to(steps[3], { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power2.out' }, 0.78);
+      tl.to(steps[3], { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power2.out' }, 0.72);
     });
 
+    // Tablet & mobile (< 1024px): progressive scroll-in step by step as cards enter view
+    mm.add('(max-width: 1023px)', () => {
+      const steps = stepRefs.current.filter((el): el is HTMLDivElement => el !== null);
+      steps.forEach((step, idx) => {
+        gsap.fromTo(
+          step,
+          { opacity: idx === 0 ? 1 : 0, y: idx === 0 ? 0 : 24, scale: 0.97 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.45,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: step,
+              start: 'top 88%',
+              toggleActions: 'play none none reverse',
+              onEnter: () => setActiveStepCount((prev) => Math.max(prev, idx + 1)),
+            },
+          },
+        );
+      });
+    });
+
+    let cancelled = false;
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      });
+    }
+
     return () => {
+      cancelled = true;
       mm.revert();
     };
   }, [prefersReducedMotion]);
@@ -84,7 +114,7 @@ export function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="border-y border-border/70 bg-surface-secondary/45 py-16 sm:py-20 lg:pb-12 lg:pt-20"
+      className="border-y border-border/70 bg-surface-secondary/45 py-14 sm:py-16 lg:pb-12 lg:pt-16"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
         <SectionHeading
@@ -97,7 +127,8 @@ export function HowItWorks() {
         {/* Progressive Scroll Track on Desktop (Step 01 -> 02 -> 03 -> 04) */}
         <div
           ref={trackRef}
-          className={cn('mt-10 lg:mt-6', !prefersReducedMotion && 'lg:relative lg:h-[185vh]')}
+          data-testid="how-it-works-track"
+          className={cn('mt-10 lg:mt-6', !prefersReducedMotion && 'lg:relative lg:h-[165vh]')}
         >
           <div
             className={cn(
