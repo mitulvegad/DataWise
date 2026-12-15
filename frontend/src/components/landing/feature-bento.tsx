@@ -181,7 +181,7 @@ export function FeatureBento() {
                     <svg viewBox="0 0 180 54" className="mt-1.5 h-12 w-full" aria-hidden="true">
                       <polyline
                         fill="none"
-                        stroke="#4169E1"
+                        stroke="#02066F"
                         strokeWidth="2.2"
                         strokeLinecap="round"
                         points="8,42 36,36 64,30 92,26 120,18 148,14 172,19"
@@ -231,8 +231,8 @@ export function FeatureBento() {
                 Predictive Sales Forecasting
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                Compare historical revenue in royal blue against dashed olive estimates with holdout
-                error metrics.
+                Compare historical revenue in dark royal blue against dashed olive estimates with
+                holdout error metrics.
               </p>
             </div>
 
@@ -241,7 +241,7 @@ export function FeatureBento() {
                 <polygon points="132,36 168,26 202,20 202,48 168,44 132,36" fill="#EBEDE5" />
                 <polyline
                   fill="none"
-                  stroke="#4169E1"
+                  stroke="#02066F"
                   strokeWidth="2.4"
                   strokeLinecap="round"
                   points="12,68 42,58 72,50 102,42 132,36"

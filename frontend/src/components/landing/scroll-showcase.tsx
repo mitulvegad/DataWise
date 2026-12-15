@@ -265,7 +265,7 @@ export function ScrollShowcase() {
                     y1={coords.y1}
                     x2={coords.x2}
                     y2={coords.y2}
-                    stroke="#4169E1"
+                    stroke="#02066F"
                     strokeWidth="2.25"
                     strokeLinecap="round"
                   />

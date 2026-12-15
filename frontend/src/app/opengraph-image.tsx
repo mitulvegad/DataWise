@@ -30,7 +30,7 @@ export default function OpenGraphImage() {
             width: '44px',
             height: '44px',
             borderRadius: '10px',
-            backgroundColor: '#4169E1',
+            backgroundColor: '#02066F',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -76,7 +76,7 @@ export default function OpenGraphImage() {
         }}
       >
         <span>Smart data. Smarter decisions.</span>
-        <span style={{ color: '#4169E1', fontWeight: 600 }}>Explore live demo</span>
+        <span style={{ color: '#02066F', fontWeight: 600 }}>Explore live demo</span>
       </div>
     </div>,
     size,

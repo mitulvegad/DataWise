@@ -5,9 +5,9 @@
   --surface: #ffffff;
   --surface-secondary: #ebe9e2;
 
-  --primary: #4169e1;
-  --primary-hover: #2448c5;
-  --primary-soft: #edf1ff;
+  --primary: #02066f;
+  --primary-hover: #010452;
+  --primary-soft: #e9ebfa;
   --primary-foreground: #ffffff;
 
   --foreground: #242522;
@@ -26,7 +26,7 @@
   --success: #2f7d4a;
   --warning: #b45309;
   --error: #b91c1c;
-  --info: #2448c5;
+  --info: #02066f;
 
   --radius-sm: 8px;
   --radius-md: 12px;

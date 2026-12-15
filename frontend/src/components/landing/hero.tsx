@@ -262,7 +262,7 @@ export function Hero() {
                             <>
                               <polyline
                                 fill="none"
-                                stroke="#4169E1"
+                                stroke="#02066F"
                                 strokeWidth="2.5"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
@@ -283,7 +283,7 @@ export function Hero() {
                                     cx={c.x}
                                     cy={c.y}
                                     r="3.5"
-                                    fill="#4169E1"
+                                    fill="#02066F"
                                     stroke="#FFFFFF"
                                     strokeWidth="1.5"
                                   />

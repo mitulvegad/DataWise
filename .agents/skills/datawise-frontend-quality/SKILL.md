@@ -8,7 +8,7 @@ description: Enforces DataWise landing page and SaaS frontend standards covering
 Apply these project-specific standards alongside the architecture and workflow rules in [docs/project-assessment.md](../../../docs/project-assessment.md) and the project blueprint PDFs.
 
 ## 1. Design Consistency
-- Use centralized CSS variables in `frontend/src/app/globals.css` (Warm Ivory `#F7F6F2` background, Pure White `#FFFFFF` surfaces, Soft Beige `#EBE9E2` secondary bands, Royal Blue `#4169E1` / `#2448C5` primary CTAs & connectors, Charcoal `#242522` / Accessible Grey `#62655F` text, Muted Olive `#A5AA96` / `#747D65` forecasting & quality accents).
+- Use centralized CSS variables in `frontend/src/app/globals.css` (Warm Ivory `#F7F6F2` background, Pure White `#FFFFFF` surfaces, Soft Beige `#EBE9E2` secondary bands, Dark Royal Blue `#02066F` / `#010452` primary CTAs & connectors, Charcoal `#242522` / Accessible Grey `#62655F` text, Muted Olive `#A5AA96` / `#747D65` forecasting & quality accents).
 - Never scatter raw hex color literals across components; reference semantic tokens or Tailwind theme mappings.
 - Typography: `Geist Sans` for UI/headings, `Instrument Serif` (italic) for selective editorial emphasis, `Geist Mono` for KPI figures and data tables.
 

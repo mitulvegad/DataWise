@@ -86,7 +86,7 @@ export function RevenueTrendChart({ data }: RevenueTrendChartProps) {
         {coords.length > 1 ? (
           <polyline
             fill="none"
-            stroke="#4169E1"
+            stroke="#02066F"
             strokeWidth="2.75"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -102,7 +102,7 @@ export function RevenueTrendChart({ data }: RevenueTrendChartProps) {
                 cx={pt.x}
                 cy={pt.y}
                 r={isHovered ? 6 : 4.2}
-                fill={isHovered ? '#2448C5' : '#4169E1'}
+                fill={isHovered ? '#010452' : '#02066F'}
                 stroke="#FFFFFF"
                 strokeWidth="2"
                 tabIndex={0}
@@ -153,7 +153,7 @@ export function CategoryBarChart({ categories }: CategoryBarChartProps) {
               className="h-full rounded-full transition-all duration-300"
               style={{
                 width: `${Math.max(6, cat.sharePercent)}%`,
-                backgroundColor: idx === 0 ? '#4169E1' : idx === 1 ? '#2448C5' : '#747D65',
+                backgroundColor: idx === 0 ? '#02066F' : idx === 1 ? '#1B248F' : '#747D65',
               }}
             />
           </div>
@@ -297,7 +297,7 @@ export function ForecastChart({ points }: ForecastChartProps) {
         {actualCoords.length > 1 ? (
           <polyline
             fill="none"
-            stroke="#4169E1"
+            stroke="#02066F"
             strokeWidth="2.75"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -326,7 +326,7 @@ export function ForecastChart({ points }: ForecastChartProps) {
                   cx={x}
                   cy={getY(pt.actualRevenue)}
                   r="4"
-                  fill="#4169E1"
+                  fill="#02066F"
                   stroke="#FFFFFF"
                   strokeWidth="1.5"
                   tabIndex={0}

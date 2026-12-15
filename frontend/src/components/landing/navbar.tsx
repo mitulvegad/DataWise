@@ -20,11 +20,11 @@ export function DataWiseLogo() {
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect width="32" height="32" rx="8" fill="#4169E1" />
+        <rect width="32" height="32" rx="8" fill="#02066F" />
         <rect x="7" y="18" width="4" height="7" rx="1.5" fill="#FFFFFF" />
         <rect x="14" y="13" width="4" height="12" rx="1.5" fill="#FFFFFF" />
-        <rect x="21" y="7" width="4" height="18" rx="1.5" fill="#EDF1FF" />
-        <path d="M9 14.5L16 9.5L23 5.5" stroke="#EDF1FF" strokeWidth="1.75" strokeLinecap="round" />
+        <rect x="21" y="7" width="4" height="18" rx="1.5" fill="#E9EBFA" />
+        <path d="M9 14.5L16 9.5L23 5.5" stroke="#E9EBFA" strokeWidth="1.75" strokeLinecap="round" />
       </svg>
       <span className="text-lg font-semibold tracking-[-0.02em] text-foreground-strong">
         {SITE_CONFIG.name}

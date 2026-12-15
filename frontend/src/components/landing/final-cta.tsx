@@ -29,7 +29,7 @@ export function FinalCta() {
         <path
           d="M-40 320 C 260 260, 460 150, 720 210 C 960 260, 1090 160, 1240 110"
           fill="none"
-          stroke="#EDF1FF"
+          stroke="#E9EBFA"
           strokeWidth="1.5"
           strokeDasharray="6 6"
         />
