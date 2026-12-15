@@ -53,7 +53,7 @@ export function Hero() {
         </svg>
         <span className="royal-node-glow absolute left-[18%] top-[28%] hidden h-2 w-2 rounded-full bg-primary/70 sm:block" />
         <span className="royal-node-glow absolute right-[16%] top-[18%] hidden h-2.5 w-2.5 rounded-full bg-primary/75 sm:block" />
-        <span className="royal-node-glow absolute right-[21%] top-[62%] hidden h-1.5 w-1.5 rounded-full bg-primary/65 sm:block" />
+        <span className="royal-node-glow absolute right-[12%] top-[58%] hidden h-1.5 w-1.5 rounded-full bg-primary/65 sm:block" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
